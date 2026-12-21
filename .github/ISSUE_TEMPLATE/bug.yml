@@ -9,7 +9,7 @@ body:
     id: environment
     attributes:
       label: SDK and game versions, architecture and binding
-      placeholder: "0.1.0, EVO 0.10.2, Windows x64, C#"
+      placeholder: "0.1.1, EVO 0.10.2, Windows x64, C#"
     validations:
       required: true
   - type: input

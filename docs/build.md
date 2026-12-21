@@ -13,26 +13,30 @@ The script discovers CMake on PATH or in Visual Studio, configures a Release bui
 ### Verify the examples
 
 ```powershell
-$dir = 'dist/public/EVO-XSM-0.1.0-win-x64'
+$dir = 'dist/public/EVO-XSM-0.1.1-win-x64'
 & "$dir/bin/xsm_example.exe" --version
 python -B tests/test_sdk.py "$dir/bin/EVO-XSM.dll"
 python -B "$dir/examples/python/standings.py" "$dir/examples/instant-race.txt"
 dotnet run --project "$dir/examples/csharp" -c Release -- "$dir/examples/instant-race.txt"
 ```
 
-An intact release reports version 0.1.0 and ABI 1. Both example standings put García in first place. The tests cover partial records, UTF-8, identity mismatches, stale motion, checkpoint estimation, correction from late timing records, malformed input, reset behavior and buffer sizing.
+An intact release reports version 0.1.1 and ABI 1. Both example standings put García in first place. The tests cover partial records, UTF-8, identity mismatches, stale motion, checkpoint estimation, correction from late timing records, malformed input, reset behavior and buffer sizing.
 
 ### Verify a download
 
 Download the ZIP and its .sha256 file into the same folder. Run this in PowerShell from that folder.
 
 ```powershell
-$zip = 'EVO-XSM-0.1.0-win-x64.zip'
+$zip = 'EVO-XSM-0.1.1-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
 ```
 
 A checksum verifies the downloaded bytes against the published file. The binaries are unsigned.
+
+### Redistribution
+
+Include the [SDK license](../LICENSE) and dependency notices with the DLL. See the [attribution guide](../ATTRIBUTION.md) for the user-facing credit and file list.
 
 ### Dependencies
 

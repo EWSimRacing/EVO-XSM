@@ -1,8 +1,8 @@
 # EVO-XSM for Assetto Corsa EVO
 
-**Extended Shared Memory** · EWSimRacing · Windows x64
+**Extended Shared Memory** · EWSimRacing LLC · Windows x64
 
-[![Windows build](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml/badge.svg)](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-28775b)](LICENSE) [![SDK 0.1.0](https://img.shields.io/badge/SDK-0.1.0%20preview-155bb3)](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0)
+[![Windows build](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml/badge.svg)](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml) [![License: EVO-XSM Attribution 1.0](https://img.shields.io/badge/license-Attribution%201.0-28775b)](LICENSE) [![SDK 0.1.1](https://img.shields.io/badge/SDK-0.1.1%20preview-155bb3)](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1)
 
 EVO-XSM lets dashboards, race engineers and timing apps follow AI opponents in **Assetto Corsa EVO** offline Instant Races on 64-bit Windows.
 
@@ -14,7 +14,9 @@ Leave your EVO and mods folders alone. The DLL is a component that an app loads.
 
 ## I'm a developer. How do I download it?
 
-1. **[Download EVO-XSM v0.1.0 for Windows x64 (ZIP)](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.0/EVO-XSM-0.1.0-win-x64.zip)**. You can also open the [release page](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0) and choose `EVO-XSM-0.1.0-win-x64.zip` under **Assets**. GitHub's **Code → Download ZIP** contains source files only.
+**Free for personal and commercial use with credit.** When you share an app or service that uses the SDK, put **EVO-XSM by EWSimRacing LLC** in a place users can find, such as About or Credits. [Copy the credit and see what to include](ATTRIBUTION.md).
+
+1. **[Download EVO-XSM v0.1.1 for Windows x64 (ZIP)](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.1/EVO-XSM-0.1.1-win-x64.zip)**. You can also open the [release page](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1) and choose `EVO-XSM-0.1.1-win-x64.zip` under **Assets**. GitHub's **Code → Download ZIP** contains source files only.
 2. In File Explorer, right-click the ZIP and select **Extract All**. Open the extracted folder containing `bin` and `examples`.
 3. Find `EVO-XSM.dll` inside `bin`. Keep the folders together to try the demo below, or [choose your programming language](#integrate) to add the DLL to your app.
 
@@ -79,8 +81,12 @@ The reader works locally. Snapshots can contain player names, race history and v
 
 ## License and game rights
 
-EWSimRacing releases its original SDK code and examples under the [MIT License](LICENSE). You may modify and redistribute that code in free or paid applications. Keep the MIT copyright and permission notice. For binary distribution include `LICENSE`, `THIRD_PARTY_NOTICES.md` and `licenses/nlohmann-json.txt` from the SDK. See [dependency notices](THIRD_PARTY_NOTICES.md).
+The [EVO-XSM Attribution License 1.0](LICENSE) covers this version. You can modify the SDK, bundle it in a paid app and keep your own code private. There are no royalties or registration fees.
 
-The MIT grant covers the SDK only. The [Assetto Corsa EVO EULA](https://store.steampowered.com/eula/3058630_eula_0) separately governs use of the game. Sections 5 and 6 address personal use, commercial use, information extraction and confidentiality. Check those terms and obtain any required written permission from KUNOS before commercial use involving the game. This project grants no rights to the game, its data, branding or assets.
+- Give users a readable credit in your interface. For tools and services without a graphical interface, use the README, help output or documentation. [Examples and checklist](ATTRIBUTION.md)
+- When shipping the DLL, include `LICENSE`, `THIRD_PARTY_NOTICES.md` and `licenses/nlohmann-json.txt` from the SDK. [Dependency notices](THIRD_PARTY_NOTICES.md)
+- The earlier [v0.1.0 release](https://github.com/EWSimRacing/EVO-XSM/blob/v0.1.0/LICENSE) keeps its MIT terms. The new credit requirement applies to v0.1.1 and other versions released under the attribution license.
+
+The SDK license covers EVO-XSM only. The [Assetto Corsa EVO EULA](https://store.steampowered.com/eula/3058630_eula_0) separately governs use of the game. Sections 5 and 6 address personal use, commercial use, information extraction and confidentiality. Check those terms and obtain any required written permission from KUNOS before commercial use involving the game. This project grants no rights to the game, its data, branding or assets.
 
 EVO-XSM is independent of KUNOS Simulazioni and 505 Games. It is not an official product or endorsed integration.

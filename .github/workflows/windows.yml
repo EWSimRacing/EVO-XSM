@@ -30,6 +30,12 @@ jobs:
         shell: pwsh
         run: |
           $dir = (Get-ChildItem dist/public -Directory -Filter 'EVO-XSM-*-win-x64').FullName
+          foreach ($file in 'LICENSE','ATTRIBUTION.md','THIRD_PARTY_NOTICES.md','licenses/nlohmann-json.txt') {
+            $source = if ($file -eq 'licenses/nlohmann-json.txt') { 'vendor/nlohmann/LICENSE.MIT' } else { $file }
+            if ((Get-FileHash "$dir/$file").Hash -ne (Get-FileHash $source).Hash) {
+              throw "Missing or mismatched SDK notice $file"
+            }
+          }
           $demo = "$dir/examples/instant-race.txt"
           python -B tests/test_sdk.py "$dir/bin/EVO-XSM.dll"
           if ($LASTEXITCODE) { throw 'SDK tests failed' }

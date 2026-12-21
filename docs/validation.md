@@ -1,4 +1,4 @@
-# EVO-XSM 0.1.0 validation
+# EVO-XSM 0.1.x validation
 
 Windows x64 • five recorded three-lap Instant Races • ten AI opponents and one player per race
 

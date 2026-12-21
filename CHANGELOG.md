@@ -1,5 +1,11 @@
 # EVO-XSM for Assetto Corsa EVO · Changelog
 
+## [0.1.1](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1) — Attribution license
+
+- Free and paid apps and services can use the SDK royalty-free with visible credit to EWSimRacing LLC. See the [license](LICENSE) and [credit examples](ATTRIBUTION.md).
+- Added the attribution guide to the Windows SDK and updated the DLL's publisher and version information.
+- Telemetry behavior and ABI 1 are unchanged. Version 0.1.0 retains its [original MIT license](https://github.com/EWSimRacing/EVO-XSM/blob/v0.1.0/LICENSE).
+
 ## [0.1.0](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0) — First public developer preview
 
 - Added a Windows x64 DLL with C ABI 1, JSON snapshots and C++, C# and Python examples.

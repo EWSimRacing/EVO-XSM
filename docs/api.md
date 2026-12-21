@@ -22,7 +22,7 @@ For recorded input create a manual reader with a null path. Feed raw EVO log byt
 
 On a negative status, copy the text returned by `xsm_last_error` before the next operation. The library owns that string.
 
-## Native Instant Race snapshots in 0.1.0
+## Native Instant Race snapshots in 0.1.x
 
 The DLL is read-only. Live readers automatically look beside the Logs directory for `last_season.seasondefinition.json` and the timestamped `Results/*_SP_Race.sessionresults` file. The season is optional. The DLL checks file times, venue, roster and driver assignments before merging data. A full result needs matching names, car numbers, completed lap counts, available best laps and unique positions. Partial results, unrelated files and unsupported formats are ignored. Saved Games may overwrite the roster. The reader checks for late completion for up to 15 seconds after motion stops. Cache the last result before the reader resets.
 

@@ -1,3 +1,5 @@
+# EVO-XSM by EWSimRacing LLC. See LICENSE and ATTRIBUTION.md in the SDK.
+# SPDX-License-Identifier: LicenseRef-EVO-XSM-Attribution-1.0
 """EVO-XSM ABI v1. Python 3.10+ x64, no external packages."""
 import ctypes as c
 import json

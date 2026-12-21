@@ -11,10 +11,10 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "EWSimRacing"
+            VALUE "CompanyName", "EWSimRacing LLC"
             VALUE "FileDescription", "EVO-XSM telemetry SDK for Assetto Corsa EVO"
             VALUE "FileVersion", "@PROJECT_VERSION@"
-            VALUE "LegalCopyright", "Copyright (c) 2026 EWSimRacing"
+            VALUE "LegalCopyright", "Copyright (c) 2026 EWSimRacing LLC"
             VALUE "InternalName", "EVO-XSM"
             VALUE "OriginalFilename", "EVO-XSM.dll"
             VALUE "ProductName", "EVO-XSM"

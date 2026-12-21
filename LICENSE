@@ -1,21 +1,61 @@
-MIT License
+EVO-XSM Attribution License 1.0
+Copyright (c) 2026 EWSimRacing LLC
 
-Copyright (c) 2026 EWSimRacing
+1. Permission
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+EWSimRacing LLC grants everyone a worldwide, non-exclusive, royalty-free
+license to use, copy, modify, merge, publish, distribute, sublicense and sell
+the EVO-XSM software, bindings, examples and documentation provided under
+this license (the "SDK"), subject to the conditions below. These permissions
+cover original and modified versions, including use in free or paid products
+and services. You may keep your own source code private. No registration,
+prior approval, payment or revenue share is required.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Give credit
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+If you make the SDK, or a product or service that includes or uses it,
+available to others, display a clear, readable credit to EWSimRacing LLC
+where users can find it. Use the following line or equivalent wording
+identifying EWSimRacing LLC as the developer of EVO-XSM.
+
+    EVO-XSM by EWSimRacing LLC
+
+For a product or service with a graphical interface, put the credit in one
+place users can readily find, such as About, Credits, Integrations or a
+third-party notices screen. For a library, command-line tool, API or other
+offering without a graphical interface, put it in the README, help output
+or documentation provided to users. A service must give credit even when
+users receive no copy of the SDK.
+
+You may translate the wording while keeping both names intact. A logo,
+link, splash screen or credit on every page is optional. Personal use,
+private development and testing by you alone require no separate display.
+People who simply run an application need not add their own credit.
+
+3. Preserve notices
+
+When distributing the SDK or a substantial portion of it, in source or
+binary form, include this license and its copyright notice with each
+distribution. Preserve these conditions for the SDK in any sublicense.
+You may license your own work separately. Keep all notices required by
+third-party licenses. The user-facing credit in section 2 is required
+even if license files are included with your distribution.
+
+4. Scope
+
+This license covers only rights in the SDK that EWSimRacing LLC may grant.
+Third-party components remain under their own licenses. No rights to any
+game, game data or game assets are granted. You may use the names above
+to give accurate credit. No other trademark rights or endorsement are
+granted. Do not imply sponsorship or approval by EWSimRacing LLC.
+
+5. Warranty and liability
+
+To the fullest extent permitted by applicable law, the SDK is provided
+"as is", without warranty of any kind, express or implied, including
+warranties of merchantability, fitness for a particular purpose and
+noninfringement. EWSimRacing LLC and the contributors have no obligation
+to provide support, updates or maintenance. To the fullest extent permitted
+by applicable law, EWSimRacing LLC and the contributors are not liable for
+any claim, damages or other liability arising from the SDK, its use or
+distribution, whether in contract, tort or otherwise.
