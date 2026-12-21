@@ -1,4 +1,4 @@
-# Changelog
+# EVO-XSM for Assetto Corsa EVO · Changelog
 
 ## [0.1.0](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0) — First public developer preview
 

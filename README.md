@@ -1,6 +1,6 @@
-# EVO-XSM
+# EVO-XSM for Assetto Corsa EVO
 
-**Extended Shared Memory for Assetto Corsa EVO** · EWSimRacing
+**Extended Shared Memory** · EWSimRacing · Windows x64
 
 [![Windows build](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml/badge.svg)](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-28775b)](LICENSE) [![SDK 0.1.0](https://img.shields.io/badge/SDK-0.1.0%20preview-155bb3)](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0)
 

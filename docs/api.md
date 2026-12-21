@@ -1,4 +1,4 @@
-# EVO-XSM ABI 1
+# EVO-XSM for Assetto Corsa EVO · ABI 1
 
 The C header defines all functions and status codes. The DLL exposes unmangled exports on Windows x64. The application owns the handle, input bytes and output buffer. Use one thread per handle or serialize calls. Different readers share no session state. No reader starts a worker thread.
 
