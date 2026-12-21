@@ -1,0 +1,21 @@
+[2026-12-20 14:00:00.000] [gameplay] [info] Opponent: Ana García | Strength: 0.91
+[2026-12-20 14:00:00.010] [gameplay] [info] Game Started! GameModeType_INSTANT_RACE | Monza GP Race Race  1 laps @12:00
+[2026-12-20 14:00:00.020] [server] [info] assigning pit slot 3 competitor_id DEMO1111111111111111-0000000000000001 car_number 0
+[2026-12-20 14:00:00.021] [server] [info] assigning pit slot 5 competitor_id TEST2222222222222222-0000000000000002 car_number 8
+[2026-12-20 14:00:00.030] [server] [info] Connecting Car 1111111111111111-0000000000000001 (Example Player | DEMO (AI: false)
+[2026-12-20 14:00:00.031] [server] [info] Connecting Car 2222222222222222-0000000000000002 (Ana García | TEST (AI: true)
+[2026-12-20 14:00:00.040] [gameplay] [info] FUEL car 2222222222222222-0000000000000002 setup with 30 L
+[2026-12-20 14:00:00.041] [gameplay] [info] initInstantRaceCarStrategy: car example_car 22222222-2222-2222-0000-000000000002 initialized, 1 laps planned, fuel 4.75
+[2026-12-20 14:00:00.050] [gameplay] [info] [2222222222222222-0000000000000002] onCarLocationChange Pitlane -> Track
+[2026-12-20 14:00:00.060] [gameplay] [info] RACE GRID: 1111111111111111-0000000000000001 Position: 0
+[2026-12-20 14:00:00.061] [gameplay] [info] RACE GRID: 2222222222222222-0000000000000002 Position: 1
+[2026-12-20 14:00:10.000] [gameplay] [info] changing session phase Start_Countdown_Lights_Off -> Session
+[2026-12-20 14:00:50.000] [gameplay] [info] Split completed for car 2222222222222222-0000000000000002: (40000 ms, splitindex 0) lap:0
+[2026-12-20 14:00:51.000] [gameplay] [info] Split completed for car 1111111111111111-0000000000000001: (41000 ms, splitindex 0) lap:0
+[2026-12-20 14:01:30.000] [gameplay] [info] Split completed for car 2222222222222222-0000000000000002: (40000 ms, splitindex 1) lap:0
+[2026-12-20 14:01:31.000] [gameplay] [info] Split completed for car 1111111111111111-0000000000000001: (40000 ms, splitindex 1) lap:0
+[2026-12-20 14:02:10.000] [gameplay] [info] Split completed for car 2222222222222222-0000000000000002: (40000 ms, splitindex 2) lap:0
+[2026-12-20 14:02:10.000] [gameplay] [info] New lap carId 2222222222222222-0000000000000002: 02:00.000
+[2026-12-20 14:02:11.000] [gameplay] [info] Split completed for car 1111111111111111-0000000000000001: (40000 ms, splitindex 2) lap:0
+[2026-12-20 14:02:11.000] [gameplay] [info] New lap carId 1111111111111111-0000000000000001: 02:01.000
+[2026-12-20 14:02:15.000] [gameplay] [info] changing session phase Waiting_For_PitBox -> Ended

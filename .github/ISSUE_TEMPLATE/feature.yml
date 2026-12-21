@@ -1,0 +1,16 @@
+name: Feature or circuit request
+description: Suggest an integration, data field or circuit
+title: "[Request] "
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What are you building and what would help?
+      description: Include the game version and layout for a circuit request. Leave out identifying data and game files.
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: How would you check the result?
+      description: Mention units, timing requirements and whether an estimate is useful.

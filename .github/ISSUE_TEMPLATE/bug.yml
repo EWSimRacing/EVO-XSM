@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible SDK or telemetry problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic details. Please do not upload game logs, real names, season files or credentials. Use private reporting for security issues."
+  - type: input
+    id: environment
+    attributes:
+      label: SDK and game versions, architecture and binding
+      placeholder: "0.1.0, EVO 0.10.2, Windows x64, C#"
+    validations:
+      required: true
+  - type: input
+    id: session
+    attributes:
+      label: Track, layout, session type and number of cars
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps, expected result and actual result
+      description: Include position_source, motion_matched and identity_conflict where relevant.
+    validations:
+      required: true
