@@ -4,15 +4,27 @@
 
 [![Windows build](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml/badge.svg)](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-28775b)](LICENSE) [![SDK 0.1.0](https://img.shields.io/badge/SDK-0.1.0%20preview-155bb3)](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0)
 
-EVO-XSM is a read-only Windows x64 telemetry SDK for offline Instant Race. It lets dashboards, race engineers and timing tools follow individual AI opponents from the starting grid to the final classification.
+EVO-XSM lets dashboards, race engineers and timing apps follow AI opponents in **Assetto Corsa EVO** offline Instant Races on 64-bit Windows.
 
-Your application loads one DLL. The reader combines EVO's existing Windows shared memory with local game logs, season data and race results. **Users install nothing in EVO.** There is no game injection, HUD modification, launcher, background service or network connection from the reader.
+## I'm a player. Do I need to download anything?
 
-[Download the Windows x64 SDK](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.0/EVO-XSM-0.1.0-win-x64.zip) · [API and fields](docs/api.md) · [Validation](docs/validation.md) · [Report an issue](https://github.com/EWSimRacing/EVO-XSM/issues/new/choose)
+**If your app includes EVO-XSM, you're all set.** Open your app and start an offline Instant Race with AI opponents. Follow your app's instructions for selecting Assetto Corsa EVO.
+
+Leave your EVO and mods folders alone. The DLL is a component that an app loads. It has no dashboard of its own. If your app doesn't support EVO-XSM yet, downloading the DLL alone won't add support. You can share this page with the app's developer.
+
+## I'm a developer. How do I download it?
+
+1. **[Download EVO-XSM v0.1.0 for Windows x64 (ZIP)](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.0/EVO-XSM-0.1.0-win-x64.zip)**. You can also open the [release page](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.0) and choose `EVO-XSM-0.1.0-win-x64.zip` under **Assets**. GitHub's **Code → Download ZIP** contains source files only.
+2. In File Explorer, right-click the ZIP and select **Extract All**. Open the extracted folder containing `bin` and `examples`.
+3. Find `EVO-XSM.dll` inside `bin`. Keep the folders together to try the demo below, or [choose your programming language](#integrate) to add the DLL to your app.
+
+The reader combines shared memory, game logs, season data and results on the local PC. It only reads game data and needs no HUD changes, separate service or network connection.
+
+[API and fields](docs/api.md) · [Validation](docs/validation.md) · [Report an issue](https://github.com/EWSimRacing/EVO-XSM/issues/new/choose)
 
 ## Try it in a minute
 
-Download and extract the SDK. Open PowerShell in the extracted `EVO-XSM-0.1.0-win-x64` folder and run the compiled example. The bundled two-car race is synthetic and works without a game installation.
+You can try a simulated two-car race without installing EVO or Python. In the folder containing `bin` and `examples`, click the File Explorer address bar, type `powershell` and press Enter. Paste this command into PowerShell and press Enter.
 
 ```powershell
 .\bin\xsm_example.exe .\examples\instant-race.txt | ConvertFrom-Json |
