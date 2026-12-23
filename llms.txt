@@ -6,6 +6,8 @@ Use the confirmed grid for named timing. Match the complete motion roster before
 
 ## Start here
 
+- [Track calibration](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/track-calibration.md) covers redacted session evidence and independent validation.
+
 - [Overview](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/README.md): Player guidance, downloads and supported telemetry.
 - [Getting started](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/getting-started.md): Read a synthetic race on Windows.
 - [FAQ](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/faq.md): Compatibility, missing fields and troubleshooting.

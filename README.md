@@ -1,3 +1,5 @@
+![EVO-XSM by EWSimRacing LLC — AI opponent telemetry for Assetto Corsa EVO](assets/github-banner.jpg)
+
 # EVO-XSM – Assetto Corsa EVO Extended Shared Memory & AI Opponent Telemetry SDK
 
 **Extended Shared Memory** · EWSimRacing LLC · Windows x64
@@ -18,6 +20,8 @@ Leave your EVO and mods folders alone. The DLL is a component that an app loads.
 
 ## I'm a developer. How do I download it?
 
+**Published preview v0.1.1** is the download below. The `main` branch contains [v0.1.2 changes](CHANGELOG.md) for local builds. Both use ABI 1.
+
 **Free for personal and commercial use with credit.** When you share an app or service that uses the SDK, put **EVO-XSM by EWSimRacing LLC** in a place users can find, such as About or Credits. [Copy the credit and see what to include](ATTRIBUTION.md).
 
 1. **[Download EVO-XSM v0.1.1 for Windows x64 (ZIP)](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.1/EVO-XSM-0.1.1-win-x64.zip)**. You can also open the [release page](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1) and choose `EVO-XSM-0.1.1-win-x64.zip` under **Assets**. GitHub's **Code → Download ZIP** contains source files only.
@@ -36,6 +40,7 @@ The reader combines shared memory, game logs, season data and results on the loc
 | Interpret a pass, gap or finish | [Live race positions](docs/live-race-positions.md) · [Recorded race results](docs/validation.md) |
 | Integrate the DLL | [Python](docs/python-integration.md) · [C#](docs/csharp-integration.md) · [C++](docs/cpp-integration.md) · [SimHub plugin design](docs/simhub-integration.md) |
 | Check implementation details | [ABI and JSON reference](docs/api.md) · [Build and checksums](docs/build.md) · [Sources and acknowledgements](docs/references.md) |
+| Help validate another circuit | [Calibrating a new track](docs/track-calibration.md) |
 
 [Documentation index for AI tools](https://github.com/EWSimRacing/EVO-XSM/blob/main/llms.txt) · [Report an issue](https://github.com/EWSimRacing/EVO-XSM/issues/new/choose)
 
@@ -56,6 +61,31 @@ python -B .\examples\python\standings.py
 ```
 
 Building from GitHub source? Follow the [build guide](docs/build.md). The DLL is in the release SDK, separately from GitHub's source archives.
+
+### What comes back?
+
+This trimmed JSON comes from `examples/instant-race.txt`. Ana started second and finished the lap one second ahead. The log ended without an attached results file, so the order still comes from timing checkpoints.
+
+```json
+{
+  "ended": true,
+  "position_source": "log_checkpoint",
+  "results_matched": false,
+  "cars": [
+    { "position": 1, "driver_name": "Ana García", "ai": true, "grid": 2, "best_lap_ms": 120000 },
+    { "position": 2, "driver_name": "Example Player", "ai": false, "grid": 1, "best_lap_ms": 121000 }
+  ]
+}
+```
+
+Captured Python terminal output for the same simulated race
+
+```text
+> python -B .\examples\python\standings.py .\examples\instant-race.txt
+Ended | 2 entries | log_checkpoint | 0 unassigned motion records
+ 1  Ana García                   1 logged laps  02:00.000
+ 2  Example Player               1 logged laps  02:01.000
+```
 
 ## What the SDK reads
 
@@ -95,6 +125,10 @@ Continue polling after the finish and save the last snapshot with `results_match
 This developer preview still needs independent live validation. Other layouts fall back to log timing. Online races, driver swaps, pit service, lapped traffic and larger grids are unverified. Game updates may change memory layouts and file formats.
 
 The reader works locally. Snapshots can contain player names, race history and vehicle identifiers. Redact personal data before sharing diagnostics. For vulnerabilities, see [security reporting](SECURITY.md). For changes and support, see [the changelog](CHANGELOG.md) and [contributing guide](https://github.com/EWSimRacing/EVO-XSM/blob/main/CONTRIBUTING.md).
+
+## Telemetry Pulse artwork
+
+[EVO-XSM logo (SVG)](assets/evo-xsm.svg) · [Pulse icon (PNG)](assets/pulse-avatar.png) · [Social preview (JPG)](assets/social-preview.jpg)
 
 ## License and game rights
 

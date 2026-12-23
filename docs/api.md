@@ -18,11 +18,27 @@ For recorded input create a manual reader with a null path. Feed raw EVO log byt
 | 0 | Success |
 | 1 | Waiting for active, advancing graphics data |
 | 2 | Output size query or insufficient capacity. Destination is unchanged. |
-| −1 | Invalid arguments or wrong reader mode |
+| −1 | Invalid arguments, wrong mode, rejected manual file or oversized live file |
 | −2 | Log I/O error |
 | −3 | Processing error |
 
 On a negative status, copy the text returned by `xsm_last_error` before the next operation. The library owns that string.
+
+## Input limits and recovery
+
+Starting with the 0.1.2 source build, live polling compares two complete copies of each page it reads. It tries up to three pairs per page. An unstable page returns `XSM_WAITING` without advancing the packet or draining the race. Missing physics and static pages remain optional. Matching copies reduce the risk of a torn read. They cannot detect a writer paused midway through an update or synchronize separate pages. Manual callers must supply stable copies themselves.
+
+| Input | Inclusive limit | Handling |
+|---|---:|---|
+| Season JSON | 8 MiB (8,388,608 bytes) | Parser event depths 0 through 63, root at 0 |
+| Session results | 1 MiB (1,048,576 bytes) | Up to 4,096 fields per decoded record, including unknown fields. Integer encodings use at most 10 bytes and tags fit 32 bits. |
+| Live log | 64 reads of 65,536 bytes per poll | Up to 4 MiB per call. The next call resumes at the saved byte offset. |
+| Individual log line | 65,536 bytes before newline | Longer lines are skipped through the next newline and counted in `rejected`. |
+| Graphics, physics, static | 4,900 / 800 / 208 bytes read | Minimum supplied lengths when present. Extra manual bytes are unused. |
+
+File limits apply to the complete input before parsing. Larger grids and two-hour races have not established a safe upper bound. Manual input returns `XSM_INVALID` with a size message or an invalid/unmatched message. Rejected input leaves previously matched data intact.
+
+For a live file within the session time window, an oversized candidate reports `XSM_INVALID` once per file type per run. Read `xsm_last_error` immediately, log the diagnostic and continue polling the same handle. Python raises `RuntimeError` for a negative status. Catch that specific size error in your polling loop. The reader continues checking for a usable replacement. Unrelated or incomplete optional files do not establish a match. Check `season_matched` and `results_matched` before using those fields.
 
 ## Native Instant Race snapshots in 0.1.x
 
@@ -67,6 +83,8 @@ The predictor tests consecutive native XYZ samples against finite directional ti
 Direct physics stays with the focused player. No full-field AI pedals, steering, RPM, gear, remaining fuel, tyre wear, damage, penalties or exact continuous gaps are provided. Null and absent fields must be tolerated. The fields `seq`, `hud_stale`, `timing_ms` and `sequence_gaps` concern archived HUD records only. A missing HUD does not invalidate native data.
 
 ## Legacy HUD recording compatibility
+
+`EWSR_HUD2` is deprecated for new integrations. The reader retains support for archived recordings and the shipped `examples/demo.txt` regression fixture. Use `examples/instant-race.txt` for new work.
 
 Existing recordings with EWSR_HUD2 records continue to use their original board schema below. These fields and flags describe that path only. No collector or UI modifications are included in the SDK.
 

@@ -15,18 +15,18 @@ The script discovers CMake on PATH or in Visual Studio, configures a Release bui
 ### Verify the examples
 
 ```powershell
-$dir = 'dist/public/EVO-XSM-0.1.1-win-x64'
+$dir = 'dist/public/EVO-XSM-0.1.2-win-x64'
 & "$dir/bin/xsm_example.exe" --version
 python -B tests/test_sdk.py "$dir/bin/EVO-XSM.dll"
 python -B "$dir/examples/python/standings.py" "$dir/examples/instant-race.txt"
 dotnet run --project "$dir/examples/csharp" -c Release -- "$dir/examples/instant-race.txt"
 ```
 
-An intact release reports version 0.1.1 and ABI 1. Both example standings put García in first place. The tests cover partial records, UTF-8, identity mismatches, stale motion, checkpoint estimation, correction from late timing records, malformed input, reset behavior and buffer sizing.
+The local build reports version 0.1.2 and ABI 1. Both example standings put García in first place. CTest exercises page contention, recovery, file limits, malformed input, identity, timing and buffer sizing. Without Python 3.10+ local configuration warns and skips the Python suite. CI requires it.
 
 ### Verify a download
 
-Download the ZIP and its .sha256 file into the same folder. Run this in PowerShell from that folder.
+Download the published v0.1.1 ZIP and its .sha256 file into the same folder. Run this in PowerShell from that folder.
 
 ```powershell
 $zip = 'EVO-XSM-0.1.1-win-x64.zip'

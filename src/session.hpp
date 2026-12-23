@@ -12,6 +12,7 @@
 #include <vector>
 
 namespace evo {
+inline constexpr std::size_t season_limit=8*1024*1024, results_limit=1024*1024;
 using Json = nlohmann::json;
 using Id = std::string;
 using Board = std::map<int, Json>;

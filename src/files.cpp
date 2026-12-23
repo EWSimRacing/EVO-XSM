@@ -67,7 +67,7 @@ int ms(const std::string& s) {
 
 bool Native::attach_season(const Race& r,View bytes) {
     Id player;
-    if (!roster(r,player) || bytes.empty() || bytes.size()>8*1024*1024) return false;
+    if (!roster(r,player) || bytes.empty() || bytes.size()>season_limit) return false;
     try {
         const auto s=Json::parse(bytes,[](int depth,Json::parse_event_t,const Json&){
             check(depth<64); return true;
@@ -125,7 +125,7 @@ bool Native::attach_season(const Race& r,View bytes) {
 
 bool Native::attach_results(const Race& r,View bytes) {
     Id player;
-    if (!end || !green || !roster(r,player) || bytes.empty() || bytes.size()>1024*1024) return false;
+    if (!end || !green || !roster(r,player) || bytes.empty() || bytes.size()>results_limit) return false;
     try {
         Record root(bytes);
         check(root.str(3)=="Race" && root.str(4)+" "+root.str(5)==venue+" Race");

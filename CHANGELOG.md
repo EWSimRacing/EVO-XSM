@@ -1,5 +1,12 @@
 # EVO-XSM for Assetto Corsa EVO · Changelog
 
+## 0.1.2 — Unreleased
+
+- Live polling compares two complete copies of each mapped page. Unstable data returns `XSM_WAITING` without consuming the packet.
+- Oversized season and results files report `XSM_INVALID` with a size diagnostic. See [limits and recovery](docs/api.md#input-limits-and-recovery).
+- Added deterministic reader and file boundary tests, stricter MSVC and CI checks, Telemetry Pulse artwork, a two-car example and a [track calibration guide](docs/track-calibration.md).
+- ABI 1, JSON fields, track profiles and attribution terms remain unchanged. Fresh live validation is pending.
+
 ## [0.1.1](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1) — Attribution license
 
 - Free and paid apps and services can use the SDK royalty-free with visible credit to EWSimRacing LLC. See the [license](LICENSE) and [credit examples](ATTRIBUTION.md).

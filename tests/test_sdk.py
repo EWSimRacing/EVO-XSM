@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import unittest
+from fixtures_sdk import field, results, season
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bindings/python"))
@@ -32,6 +33,58 @@ def packet(clock, x, ai=B, focus=A, lap=0):
 
 
 class Tests(unittest.TestCase):
+    def test_input_lengths(self):
+        with Reader(DLL, live=False) as rd:
+            rd.feed_log(b"x"*65536 + b"\n")
+            self.assertEqual(rd.snapshot()["rejected"], 0)
+            rd.feed_log(b"x"*65537 + b"\n")
+            self.assertEqual(rd.snapshot()["rejected"], 1)
+            pages = [bytes(4900), bytes(800), bytes(208)]
+            rd.feed_memory(1, *pages)
+            rd.feed_memory(2, *(p+b"x" for p in pages))
+            for i in range(3):
+                short = pages.copy()
+                short[i] = short[i][:-1]
+                with self.assertRaises(RuntimeError):
+                    rd.feed_memory(3, *short)
+
+    def test_file_limits(self):
+        with Reader(DLL, live=False) as rd:
+            rd.feed_log(NATIVE)
+            for name, limit, make, feed in [
+                ("season", 8, lambda n: season().ljust(n), rd.feed_season),
+                # Unknown field with one tag byte and a three-byte length.
+                ("results", 1, lambda n: results() + field(6, bytes(n-len(results())-4)), rd.feed_results),
+            ]:
+                for delta in (-1, 0, 1):
+                    size = limit * 1024**2 + delta
+                    data = make(size)
+                    self.assertEqual(len(data), size)
+                    if delta <= 0:
+                        feed(data)
+                        accepted = rd.snapshot()
+                        self.assertTrue(accepted[name + "_matched"])
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, f"exceeds? {limit} MiB"):
+                            feed(data)
+                        self.assertEqual(rd.snapshot(), accepted)
+            self.assertEqual(accepted["position_source"], "result")
+
+    def test_file_structure_and_atomicity(self):
+        with Reader(DLL, live=False) as rd:
+            rd.feed_log(NATIVE)
+            rd.feed_season(season(63))
+            full = results() + field(6, 0) * (4096 - 5)
+            rd.feed_results(full)
+            accepted = rd.snapshot()
+            for feed, data in [(rd.feed_season, season(64)), (rd.feed_season, season()[:-1]),
+                               (rd.feed_results, full + field(6, 0)), (rd.feed_results, results()[:-1]),
+                               (rd.feed_results, results().replace(b"Monza", b"Other")),
+                               (rd.feed_season, season().replace(b"Monza", b"Other"))]:
+                with self.assertRaisesRegex(RuntimeError, "Invalid or unmatched"):
+                    feed(data)
+                self.assertEqual(rd.snapshot(), accepted)
+
     def test_utf8_and_chunks(self):
         with Reader(DLL, live=False) as r:
             for i in range(0, len(DEMO), 13):
