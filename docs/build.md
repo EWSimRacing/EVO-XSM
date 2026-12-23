@@ -1,5 +1,7 @@
 # Build and verify the Windows SDK
 
+[SDK overview](../README.md) · [Use the compiled release](getting-started.md) · [Developer FAQ](faq.md)
+
 Use Windows x64 with Visual Studio 2022 or 2026 C++ Build Tools, a Windows SDK, CMake 3.21 or newer and PowerShell 7. Install 64-bit Python 3.10+ for the full test suite. The C# example requires the .NET 10 SDK. The native DLL uses the static MSVC runtime. Python, .NET and a game installation are unnecessary for running the compiled example.
 
 From the repository root run

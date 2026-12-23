@@ -1,0 +1,36 @@
+# EVO-XSM for Assetto Corsa EVO
+
+> EVO-XSM (Extended Shared Memory) by EWSimRacing LLC is a read-only Windows x64 telemetry SDK for Assetto Corsa EVO offline Instant Race. It joins native shared memory, logs, optional season data and results. The v0.1.1 developer preview returns UTF-8 JSON through C ABI 1.
+
+Use the confirmed grid for named timing. Match the complete motion roster before attaching live coordinates. Running order changes at checkpoints. Only matched results establish the official finish. Evidence comes from recorded races, with fresh live validation still pending.
+
+## Start here
+
+- [Overview](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/README.md): Player guidance, downloads and supported telemetry.
+- [Getting started](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/getting-started.md): Read a synthetic race on Windows.
+- [FAQ](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/faq.md): Compatibility, missing fields and troubleshooting.
+- [Windows x64 release](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1): DLL, examples and checksum.
+
+## Telemetry and evidence
+
+- [Native data sources](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/native-vs-extended-telemetry.md): Shared memory, game files and derived values.
+- [AI opponents](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/ai-opponent-telemetry.md): Match names, lap history and sector splits.
+- [Race positions](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/live-race-positions.md): Checkpoint order, estimates, gaps and classification.
+- [Field lookup](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/telemetry-fields.md): JSON paths, units and example response.
+- [API reference](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/api.md): Reader lifecycle, status codes, manual replay and legacy fields.
+- [Validation](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/validation.md): Five recorded 11-car races on EVO 0.10.1 and 0.10.2, calibration and limitations.
+
+## Integration
+
+- [Python](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/python-integration.md): Python 3.10+ and ctypes.
+- [C#](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/csharp-integration.md): .NET 10 x64 example and JSON lifetime.
+- [C++](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/cpp-integration.md): Compile the native example and read a snapshot.
+- [C ABI](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/include/evo_xsm.h): Function declarations and ownership.
+- [SimHub](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/simhub-integration.md): Proposed plugin design only. No finished SimHub plugin is included.
+- [Build](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/build.md): Compile from source and verify downloads.
+
+## License and references
+
+- [License](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/LICENSE): EVO-XSM Attribution License 1.0 for v0.1.1. Game terms apply separately.
+- [Credit guide](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/ATTRIBUTION.md): Free and commercial use with visible credit and required notices.
+- [References](https://raw.githubusercontent.com/EWSimRacing/EVO-XSM/main/docs/references.md): Shared memory documentation, related work and acknowledgements.

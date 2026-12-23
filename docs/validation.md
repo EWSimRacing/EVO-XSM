@@ -1,5 +1,7 @@
 # EVO-XSM 0.1.x validation
 
+[SDK overview](../README.md) · [Live race positions](live-race-positions.md) · [Sources and acknowledgements](references.md)
+
 Windows x64 • five recorded three-lap Instant Races • ten AI opponents and one player per race
 
 The replay harness feeds the compiled DLL game-generated gameplay and server lines plus reconstructed graphics packets. The original capture recorded world coordinates, anonymized IDs and player timing. Vehicle IDs are recovered from the log. UI and probe messages are excluded. A separate scorer compares predictions after the replay.

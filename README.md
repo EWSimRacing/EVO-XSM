@@ -1,10 +1,14 @@
-# EVO-XSM for Assetto Corsa EVO
+# EVO-XSM – Assetto Corsa EVO Extended Shared Memory & AI Opponent Telemetry SDK
 
 **Extended Shared Memory** · EWSimRacing LLC · Windows x64
 
 [![Windows build](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml/badge.svg)](https://github.com/EWSimRacing/EVO-XSM/actions/workflows/windows.yml) [![License: EVO-XSM Attribution 1.0](https://img.shields.io/badge/license-Attribution%201.0-28775b)](LICENSE) [![SDK 0.1.1](https://img.shields.io/badge/SDK-0.1.1%20preview-155bb3)](https://github.com/EWSimRacing/EVO-XSM/releases/tag/v0.1.1)
 
-EVO-XSM lets dashboards, race engineers and timing apps follow AI opponents in **Assetto Corsa EVO** offline Instant Races on 64-bit Windows.
+**EVO-XSM** is a read-only Windows x64 telemetry SDK from **EWSimRacing LLC** for Assetto Corsa EVO (ACEVO). It combines the game's shared memory, logs, season data and race results to follow AI opponents in offline **Instant Race** sessions.
+
+Build a dashboard, timing tool or race engineer in **C++, C# or Python**. Get driver names, grid positions, lap and sector times, estimated speeds and verified finishing positions as JSON. Your app loads one DLL. Players install nothing in EVO.
+
+[Download v0.1.1](https://github.com/EWSimRacing/EVO-XSM/releases/download/v0.1.1/EVO-XSM-0.1.1-win-x64.zip) · [Getting started](docs/getting-started.md) · [FAQ](docs/faq.md) · [Telemetry fields](docs/telemetry-fields.md) · [API](docs/api.md)
 
 ## I'm a player. Do I need to download anything?
 
@@ -22,7 +26,18 @@ Leave your EVO and mods folders alone. The DLL is a component that an app loads.
 
 The reader combines shared memory, game logs, season data and results on the local PC. It only reads game data and needs no HUD changes, separate service or network connection.
 
-[API and fields](docs/api.md) · [Validation](docs/validation.md) · [Report an issue](https://github.com/EWSimRacing/EVO-XSM/issues/new/choose)
+## Developer guides
+
+| I want to… | Start here |
+|---|---|
+| Read my first standings snapshot | [Windows quick start](docs/getting-started.md) · [Troubleshooting and FAQ](docs/faq.md) |
+| Choose a data source | [Native shared memory vs EVO-XSM](docs/native-vs-extended-telemetry.md) |
+| Track named AI cars and individual splits | [AI opponent telemetry](docs/ai-opponent-telemetry.md) · [Field lookup](docs/telemetry-fields.md) |
+| Interpret a pass, gap or finish | [Live race positions](docs/live-race-positions.md) · [Recorded race results](docs/validation.md) |
+| Integrate the DLL | [Python](docs/python-integration.md) · [C#](docs/csharp-integration.md) · [C++](docs/cpp-integration.md) · [SimHub plugin design](docs/simhub-integration.md) |
+| Check implementation details | [ABI and JSON reference](docs/api.md) · [Build and checksums](docs/build.md) · [Sources and acknowledgements](docs/references.md) |
+
+[Documentation index for AI tools](https://github.com/EWSimRacing/EVO-XSM/blob/main/llms.txt) · [Report an issue](https://github.com/EWSimRacing/EVO-XSM/issues/new/choose)
 
 ## Try it in a minute
 
@@ -75,7 +90,9 @@ Continue polling after the finish and save the last snapshot with `results_match
 
 ## Compatibility and privacy
 
-The initial developer preview targets Windows x64. Five saved races on EVO 0.10.1 and 0.10.2 informed testing. The release has not been validated in a fresh live race. Other layouts fall back to log timing. Online races, driver swaps, pit service, lapped traffic and larger grids are unverified. Game updates may change memory layouts and file formats.
+**What we tested.** Across five recorded 11-car Instant Races at Brands Hatch GP and Monza GP on EVO 0.10.1 and 0.10.2, the SDK matched 150 AI laps and 450 AI sector values. Ten first-sector times were calculated. See the [replay method, results and limitations](docs/validation.md).
+
+This developer preview still needs independent live validation. Other layouts fall back to log timing. Online races, driver swaps, pit service, lapped traffic and larger grids are unverified. Game updates may change memory layouts and file formats.
 
 The reader works locally. Snapshots can contain player names, race history and vehicle identifiers. Redact personal data before sharing diagnostics. For vulnerabilities, see [security reporting](SECURITY.md). For changes and support, see [the changelog](CHANGELOG.md) and [contributing guide](https://github.com/EWSimRacing/EVO-XSM/blob/main/CONTRIBUTING.md).
 
